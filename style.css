@@ -1,0 +1,24 @@
+/* Shared look for all apps. Plain CSS, no framework. */
+:root { --bg:#f6f4ef; --card:#fff; --ink:#222; --muted:#666; --accent:#2f6fed; --warn:#fff3cd; --err:#fde2e1; --ok:#dff5e3; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#16181d; --card:#22252c; --ink:#eee; --muted:#9aa; --accent:#6c9bff; --warn:#4a4020; --err:#4a2321; --ok:#1f3d28; }
+}
+* { box-sizing: border-box; }
+body { margin:0; padding:16px; background:var(--bg); color:var(--ink);
+       font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; max-width:720px; margin-inline:auto; }
+h1 { margin:0 0 4px; font-size:1.5rem; }
+h2 { font-size:1.1rem; margin:0 0 8px; }
+.box { background:var(--card); border-radius:12px; padding:12px 14px; margin:12px 0; box-shadow:0 1px 3px #0002; }
+.warn { background:var(--warn); } .err { background:var(--err); white-space:pre-wrap; } .ok { background:var(--ok); }
+.muted { color:var(--muted); font-size:.9rem; }
+button, .btn { font:inherit; padding:12px 18px; border:0; border-radius:10px; background:var(--accent); color:#fff;
+               cursor:pointer; display:inline-block; }
+button:disabled { opacity:.5; cursor:not-allowed; }
+button.plain { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+textarea { width:100%; min-height:150px; font:inherit; padding:8px; border-radius:8px; border:1px solid #8886;
+           background:var(--card); color:var(--ink); }
+#status { white-space: pre-line; }
+progress { width:100%; height:14px; }
+canvas, svg, video, img { max-width:100%; }
+[hidden] { display:none !important; }
+.btn:has(input:disabled) { opacity:.5; cursor:not-allowed; }

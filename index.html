@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Hand Dodge</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  #stage { position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 75vh; margin: 12px auto;
+           border-radius: 14px; overflow: hidden; background: #0b1020; touch-action: none; }
+  #stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+                 transform: scaleX(-1); opacity: .35; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #hud { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header><h1 id="title"></h1><p id="subtitle" class="muted"></p></header>
+<div id="net" class="muted"></div>
+<div id="warn" class="box warn" hidden></div>
+<div id="install" class="box" hidden></div>
+<section class="box">
+  <button id="dl">Download model</button>
+  <progress id="bar" hidden></progress>
+</section>
+<div id="status" class="box"></div>
+<pre id="error" class="box err" hidden></pre>
+<main>
+  <div class="row">
+    <button id="start" disabled>▶ Start game</button>
+    <button id="stop" class="plain" hidden>■ Stop</button>
+  </div>
+  <div id="hud" class="box" hidden><span id="score">Score 0</span><span id="best">Best 0</span><span id="lives"></span></div>
+  <div id="stage" hidden>
+    <video id="video" playsinline muted></video>
+    <canvas id="game"></canvas>
+  </div>
+  <p class="muted">How to play: point your index finger at the camera and move it left/right. The ship follows your fingertip.
+    Close your hand into a fist to pause.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
